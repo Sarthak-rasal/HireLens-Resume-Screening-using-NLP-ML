@@ -58,7 +58,7 @@ The AI is advisory only: scores always come from the ML model and rules. Resume 
 ##  Run locally
 
 ```bash
-git clone https://github.com/snehal447/Resume-Parser-.git
+git clone https://github.com/Sarthak-rasal/HireLens-Resume-Screening-using-NLP-ML.git
 cd Resume-Parser-
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate
