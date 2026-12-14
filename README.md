@@ -4,22 +4,22 @@ A web platform that parses PDF resumes, classifies them into job roles with a tr
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![Flask](https://img.shields.io/badge/Flask-3.x-black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF%20%2B%20LogReg-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
-## ✨ Features
+##  Features
 
 **Candidate portal**
 - 📄 Extracts **14+ parameters**: name, email, phone, LinkedIn, GitHub, skills (147 skills in 12 groups), years of experience, education level, education lines, certifications, detected sections, word count, role probabilities and quality score
-- 🤖 **ML role prediction:** top 3 roles from 10 categories with probabilities
-- ✅ **Resume quality score (0-100)** with breakdown and improvement tips
-- 💼 **Job recommendations** with matched skills and skill gaps
+-  **ML role prediction:** top 3 roles from 10 categories with probabilities
+-  **Resume quality score (0-100)** with breakdown and improvement tips
+-  **Job recommendations** with matched skills and skill gaps
 
 **HR portal**
 - 🏢 Post jobs with required skills and minimum experience
-- 📂 **Bulk screening:** upload up to 20 resumes, get a ranked shortlist with verdicts (Strong / Potential / Low)
-- ⬇ Export results to CSV
+-  **Bulk screening:** upload up to 20 resumes, get a ranked shortlist with verdicts (Strong / Potential / Low)
+-  Export results to CSV
 
 **Security:** hashed passwords, role-based access, upload size cap, resumes processed in memory only.
 
-## 🧠 How it works
+##  How it works
 
 ```
 PDF ─► text (pdfplumber) ─► regex + alias dictionary ─► structured fields
@@ -55,7 +55,7 @@ Use the **Generate feedback** button on the results page or **AI notes** on the 
 
 The AI is advisory only: scores always come from the ML model and rules. Resume text is treated as untrusted input. A 7B model on CPU can take a minute per request.
 
-## 🚀 Run locally
+##  Run locally
 
 ```bash
 git clone https://github.com/snehal447/Resume-Parser-.git
@@ -88,15 +88,13 @@ jobs.py              SQLite storage and seed jobs
 - Name and experience extraction are heuristic and can miss unusual layouts
 - Skill list lives in `parser_utils.py`; extend `GROUPS` for new domains
 
-## 🔮 Roadmap
+##  Roadmap
 
 OCR and DOCX support · transformer-based NER · explainable predictions · deployment
 
-## 👥 Authors
+##  Author
+- **Sarthak**: [@Sarthak-rasal](https://github.com/Sarthak-rasal)
 
-- **Snehal**: [@snehal447](https://github.com/snehal447)
-- **Your friend's name**: [@their-username](https://github.com/their-username)
-
-## 📄 License
+##  License
 
 MIT. See [LICENSE](LICENSE).
