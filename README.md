@@ -4,22 +4,42 @@ A web platform that parses PDF resumes, classifies them into job roles with a tr
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![Flask](https://img.shields.io/badge/Flask-3.x-black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF%20%2B%20LogReg-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
-##  Features
+![alt text](<Screenshot (3)-1.png>)
+
+![alt text](<Screenshot (12).png>)
+
+![alt text](<Screenshot (4).png>)
+
+![alt text](<Screenshot (6).png>)
+
+![alt text](<Screenshot (7).png>)
+
+![alt text](<Screenshot (8).png>)
+
+![alt text](<Screenshot (9).png>)
+
+![alt text](<Screenshot (10).png>)
+
+![alt text](<Screenshot (11).png>)
+
+## Features
 
 **Candidate portal**
+
 - 📄 Extracts **14+ parameters**: name, email, phone, LinkedIn, GitHub, skills (147 skills in 12 groups), years of experience, education level, education lines, certifications, detected sections, word count, role probabilities and quality score
--  **ML role prediction:** top 3 roles from 10 categories with probabilities
--  **Resume quality score (0-100)** with breakdown and improvement tips
--  **Job recommendations** with matched skills and skill gaps
+- **ML role prediction:** top 3 roles from 10 categories with probabilities
+- **Resume quality score (0-100)** with breakdown and improvement tips
+- **Job recommendations** with matched skills and skill gaps
 
 **HR portal**
+
 - 🏢 Post jobs with required skills and minimum experience
--  **Bulk screening:** upload up to 20 resumes, get a ranked shortlist with verdicts (Strong / Potential / Low)
--  Export results to CSV
+- **Bulk screening:** upload up to 20 resumes, get a ranked shortlist with verdicts (Strong / Potential / Low)
+- Export results to CSV
 
 **Security:** hashed passwords, role-based access, upload size cap, resumes processed in memory only.
 
-##  How it works
+## How it works
 
 ```
 PDF ─► text (pdfplumber) ─► regex + alias dictionary ─► structured fields
@@ -32,10 +52,10 @@ Match score = 55% required-skill coverage + 25% text similarity + 20% experience
 
 Place CSV files in the `data/` folder. They are detected automatically by column names (see `data/README.md`):
 
-| Purpose | Columns | Example |
-|---|---|---|
-| Resume categorization | `Category`, `Resume` | `UpdatedResumeDataSet.csv` |
-| Job recommendations | job title + description (optional company, location, skills) | `jobs.csv` |
+| Purpose               | Columns                                                      | Example                    |
+| --------------------- | ------------------------------------------------------------ | -------------------------- |
+| Resume categorization | `Category`, `Resume`                                         | `UpdatedResumeDataSet.csv` |
+| Job recommendations   | job title + description (optional company, location, skills) | `jobs.csv`                 |
 
 - On startup the app trains on the resume dataset if present. It removes duplicate resumes (to avoid train/test leakage), compares **Logistic Regression, Linear SVM and Naive Bayes** with 5-fold cross-validation, and keeps the best one.
 - Results appear on the **About** page. Without a dataset the app falls back to generated bootstrap data, whose near-perfect scores **overstate real-world accuracy**.
@@ -55,7 +75,7 @@ Use the **Generate feedback** button on the results page or **AI notes** on the 
 
 The AI is advisory only: scores always come from the ML model and rules. Resume text is treated as untrusted input. A 7B model on CPU can take a minute per request.
 
-##  Run locally
+## Run locally
 
 ```bash
 git clone https://github.com/Sarthak-rasal/HireLens-Resume-Screening-using-NLP-ML.git
@@ -66,7 +86,7 @@ pip install -r requirements.txt
 python App.py
 ```
 
-Open **http://127.0.0.1:5000**. The model trains automatically on first run and is cached as `model.joblib`. Sign up as a *Candidate* to analyze a resume, or as *HR* to screen candidates. Set `SECRET_KEY` in your environment to keep sessions across restarts.
+Open **http://127.0.0.1:5000**. The model trains automatically on first run and is cached as `model.joblib`. Sign up as a _Candidate_ to analyze a resume, or as _HR_ to screen candidates. Set `SECRET_KEY` in your environment to keep sessions across restarts.
 
 ## 📁 Structure
 
@@ -88,13 +108,14 @@ jobs.py              SQLite storage and seed jobs
 - Name and experience extraction are heuristic and can miss unusual layouts
 - Skill list lives in `parser_utils.py`; extend `GROUPS` for new domains
 
-##  Roadmap
+## Roadmap
 
 OCR and DOCX support · transformer-based NER · explainable predictions · deployment
 
-##  Author
+## Author
+
 - **Sarthak**: [@Sarthak-rasal](https://github.com/Sarthak-rasal)
 
-##  License
+## License
 
 MIT. See [LICENSE](LICENSE).
